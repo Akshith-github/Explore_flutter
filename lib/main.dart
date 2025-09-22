@@ -95,41 +95,65 @@ class _MyHomePageState extends State<MyHomePage> {
           Icon(Icons.search, color: Colors.amber),
         ],
       ),
-      body: Container(
-        margin: const EdgeInsets.all(20.0),
-        height: 0.40 * MediaQuery.of(context).size.height,
-        //add box radius,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(46.0),
-        ),
-        child: Stack(
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
           children: [
-            Image.asset(
-              'assets/images/bg_img1.jpg',
-              height: double.infinity,
-              width: double.infinity,
-              fit: BoxFit.cover,
-            ),
-            SizedBox(
-              height: double.infinity,
-              child: Center(
-                child: Text(
-                  'Text on background image',
-                  style: TextStyle(
-                    fontSize: 24,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    backgroundColor: Colors.black45,
+            Container(
+              margin: const EdgeInsets.all(20.0),
+              height: 0.40 * MediaQuery.of(context).size.height,
+              //add box radius,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(46.0),
+              ),
+              child: Stack(
+                children: [
+                  Image.asset(
+                    'assets/images/bg_img1.jpg',
+                    height: double.infinity,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
                   ),
-                ),
+                  SizedBox(
+                    height: double.infinity,
+                    child: Center(
+                      child: Text(
+                        'Text on background image',
+                        style: TextStyle(
+                          fontSize: 24,
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          backgroundColor: Colors.black45,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
+            ListTile(
+              tileColor: Colors.white24,
+                leading: Icon(
+                  Icons.account_circle,
+                  size: 50,
+                  color: Colors.amber,
+                ),
+                title: Text(
+                  'List Tile Title',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+                subtitle: Text('sub tile', style: TextStyle(fontSize: 16)),
+                trailing: Icon(Icons.arrow_forward_ios, color: Colors.amber),
+                onTap: () {
+                  // action on tap
+                  print('List Tile Tapped');
+                },
+              ),
           ],
+          // This trailing comma makes auto-formatting nicer for build methods.
         ),
       ),
-
-      // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
 }
