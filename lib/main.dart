@@ -88,6 +88,12 @@ class _MyHomePageState extends State<MyHomePage> {
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
+        leading: Icon(Icons.developer_mode_rounded, color: Colors.amber),
+        actions: [
+          Icon(Icons.settings, color: Colors.amber),
+          Icon(Icons.search, color: Colors.amber),
+          Icon(Icons.search, color: Colors.amber),
+        ],
       ),
       body: Container(
         margin: const EdgeInsets.all(20.0),
