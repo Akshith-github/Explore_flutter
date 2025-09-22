@@ -89,53 +89,11 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-      body: Center(
-        child: Container(
-            color:Colors.blue,
-            // width : double.infinity,
-            child: Row(
-              // mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              spacing : 10.0,
-              // crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Container(
-                  width: 100,
-                  height: 100 ,
-                  // padding: EdgeInsets.all(50.0),
-                  decoration: BoxDecoration(
-                    color: Colors.yellow,
-                    borderRadius: BorderRadius.circular(12.0),
-                    // add a shadow to the container
-                  ),
-                  child: Center(
-                    child: Text('Hello World',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,),
-                                    ),
-                  )
-                ),
-                Container(
-                  width: 100,
-                  height: 100,
-                  padding: EdgeInsets.all(50.0),
-                  decoration: BoxDecoration(
-                    color: Colors.yellow,
-                    borderRadius: BorderRadius.circular(12.0),
-                    // add a shadow to the container
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
+      body: Image.network('https://storage.googleapis.com/cms-storage-bucket/dashatar-dash.780e0e64d323aad2cdd5.png',
+      height: double.infinity,
+      fit: BoxFit.cover,),
+      
+      // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
 }
