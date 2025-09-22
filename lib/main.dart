@@ -89,18 +89,24 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
+      body: Container(
+        margin: const EdgeInsets.all(20.0),
+        height: 0.40 * MediaQuery.of(context).size.height,
+        //add box radius,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(46.0),
+        ),
         child: Stack(
           children: [
             Image.asset(
               'assets/images/bg_img1.jpg',
-              height: 0.40 * MediaQuery.of(context).size.height,
+              height: double.infinity,
               width: double.infinity,
               fit: BoxFit.cover,
             ),
             SizedBox(
-              height: 0.40 * MediaQuery.of(context).size.height,
+              height: double.infinity,
               child: Center(
                 child: Text(
                   'Text on background image',
