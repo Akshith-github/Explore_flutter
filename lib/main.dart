@@ -103,6 +103,8 @@ class _MyHomePageState extends State<MyHomePage> {
             Wrap(children: [Text('abc ' * 10), Text('abc ' * 10)]),
             SizedBox(height: 0.3 * MediaQuery.of(context).size.height),
             Wrap(children: [Text('abc ' * 20), Text('abc ' * 10)]),
+            SizedBox(height: 0.3 * MediaQuery.of(context).size.height),
+            Wrap(children: [Text('abc ' * 5), Text('abc ' * 10)]),
             // Row(children: [Text('abc ' * 10), Text('abc ' * 0)]),
             // Wrap(children: [Text('abc ' * 10), Text('abc ' * 0)]),
           ],
