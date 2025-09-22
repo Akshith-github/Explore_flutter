@@ -45,6 +45,7 @@ class MyApp extends StatelessWidget {
           onPressed: () {
             print("FAB Clicked");
           },
+          child: Icon(Icons.add),
         ),
       ),
     );
