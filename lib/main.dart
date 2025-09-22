@@ -100,8 +100,9 @@ class _MyHomePageState extends State<MyHomePage> {
           // mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(children: [Text('abc ' * 10), Text('abc ' * 10)]),
             Wrap(children: [Text('abc ' * 10), Text('abc ' * 10)]),
+            SizedBox(height: 0.3 * MediaQuery.of(context).size.height),
+            Wrap(children: [Text('abc ' * 20), Text('abc ' * 10)]),
             // Row(children: [Text('abc ' * 10), Text('abc ' * 0)]),
             // Wrap(children: [Text('abc ' * 10), Text('abc ' * 0)]),
           ],
