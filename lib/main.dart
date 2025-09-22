@@ -89,29 +89,32 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-      body: Stack(
-        children: [
-          Image.asset(
-            'assets/images/bg_img1.jpg',
-            height: 0.40 * MediaQuery.of(context).size.height,
-            width: double.infinity,
-            fit: BoxFit.cover,
-          ),
-          SizedBox(
-            height: 0.40 * MediaQuery.of(context).size.height,
-            child: Center(
-              child: Text(
-                'Text on background image',
-                style: TextStyle(
-                  fontSize: 24,
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  backgroundColor: Colors.black45,
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Stack(
+          children: [
+            Image.asset(
+              'assets/images/bg_img1.jpg',
+              height: 0.40 * MediaQuery.of(context).size.height,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+            SizedBox(
+              height: 0.40 * MediaQuery.of(context).size.height,
+              child: Center(
+                child: Text(
+                  'Text on background image',
+                  style: TextStyle(
+                    fontSize: 24,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    backgroundColor: Colors.black45,
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
 
       // This trailing comma makes auto-formatting nicer for build methods.
