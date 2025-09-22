@@ -41,6 +41,11 @@ class MyApp extends StatelessWidget {
           },
           selectedIndex: 0,
         ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            print("FAB Clicked");
+          },
+        ),
       ),
     );
   }
