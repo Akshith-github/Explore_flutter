@@ -89,9 +89,12 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-      body: Image.network('https://storage.googleapis.com/cms-storage-bucket/dashatar-dash.780e0e64d323aad2cdd5.png',
-      height: double.infinity,
-      fit: BoxFit.cover,),
+      body: Image.asset(
+        'assets/images/bg_img1.jpg',
+        height: double.infinity,
+        width: double.infinity,
+        fit: BoxFit.cover,
+      ),
       
       // This trailing comma makes auto-formatting nicer for build methods.
     );
