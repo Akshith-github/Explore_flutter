@@ -30,6 +30,17 @@ class MyApp extends StatelessWidget {
           elevation: 5,
           actions: [Text('Next'), Icon(Icons.arrow_forward)],
         ),
+        bottomNavigationBar: NavigationBar(
+          destinations: [
+            // more than 1 destination
+            NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+            NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+          ],
+          onDestinationSelected: (value) {
+            print('value = $value');
+          },
+          selectedIndex: 0,
+        ),
       ),
     );
   }
