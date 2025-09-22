@@ -41,11 +41,24 @@ class MyApp extends StatelessWidget {
           },
           selectedIndex: 0,
         ),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            print("FAB Clicked");
-          },
-          child: Icon(Icons.add),
+        floatingActionButton: Column(
+          mainAxisSize: MainAxisSize.min,
+          // mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            FloatingActionButton(
+              onPressed: () {
+                print("FAB search Clicked");
+              },
+              child: Icon(Icons.search),
+            ),
+            SizedBox(height: 10),
+            FloatingActionButton(
+              onPressed: () {
+                print("FAB Add Clicked");
+              },
+              child: Icon(Icons.add),
+            ),
+          ],
         ),
       ),
     );
