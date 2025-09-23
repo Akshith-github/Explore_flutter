@@ -34,6 +34,10 @@ class MyApp extends StatelessWidget {
           drawer: Drawer(
             child: Column(
               children: [
+                SizedBox(
+                  child: DrawerHeader(child: Text('Drawer Header')),
+                  height: 70,
+                ),
                 ListTile(
                   leading: Icon(Icons.home),
                   title: Text('Home'),
