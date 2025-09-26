@@ -10,178 +10,200 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   TextEditingController nameController = TextEditingController();
   List<bool> favorites = [true, false, false, true];
-  List<bool?> languages = [false, true, false, false];
+  List<bool> languages = [false, true, false, false];
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Column(
-        children: [
-          TextField(
-            controller: nameController,
-            onEditingComplete: () {
-              setState(() {});
-            },
-            decoration: InputDecoration(
-              border: OutlineInputBorder(),
-              labelText: 'Enter your name',
-              floatingLabelStyle: TextStyle(color: Colors.blue),
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            TextField(
+              controller: nameController,
+              onEditingComplete: () {
+                setState(() {});
+              },
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Enter your name',
+                floatingLabelStyle: TextStyle(color: Colors.blue),
+              ),
             ),
-          ),
-          SizedBox(height: 20),
-          Text(
-            '👋 Hello, ${(nameController.text.isNotEmpty) ? nameController.text : "Stranger"}!',
-            style: TextStyle(fontSize: 24),
-          ),
-          SizedBox(height: 20),
-          Text('Select Your Favorites from following :'),
-          Center(
-            widthFactor: double.infinity,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Checkbox(
-                  value: favorites.elementAt(0),
-                  onChanged: (value) {
-                    setState(() {
-                      favorites[0] = value!;
-                    });
-                  },
-                ),
-                Text('Football'),
-                Checkbox(
-                  value: favorites.elementAt(1),
-                  onChanged: (value) {
-                    setState(() {
-                      favorites[1] = value!;
-                    });
-                  },
-                ),
-                Text('Cricket'),
-                Checkbox(
-                  value: favorites.elementAt(2),
-                  onChanged: (value) {
-                    setState(() {
-                      favorites[2] = value!;
-                    });
-                  },
-                ),
-                Text('Hockey'),
-                Checkbox(
-                  value: favorites.elementAt(3),
-                  onChanged: (value) {
-                    setState(() {
-                      favorites[3] = value!;
-                    });
-                  },
-                ),
-                Text('Tennis'),
-              ],
+            SizedBox(height: 20),
+            Text(
+              '👋 Hello, ${(nameController.text.isNotEmpty) ? nameController.text : "Stranger"}!',
+              style: TextStyle(fontSize: 24),
             ),
-          ),
-          SizedBox(height: 20),
-          Text(
-            'Your Favorites are : ${favorites.asMap().entries.where((entry) => entry.value).map((entry) {
-              switch (entry.key) {
-                case 0:
-                  return 'Football';
-                case 1:
-                  return 'Cricket';
-                case 2:
-                  return 'Hockey';
-                case 3:
-                  return 'Tennis';
-                default:
-                  return '';
-              }
-            }).join(', ')}',
-            style: TextStyle(fontSize: 16),
-          ),
-          SizedBox(height: 20),
-          Text('Following is example of CheckboxListTile :'),
-          Text('Select your preferred programming language :'),
-          CheckboxListTile(
-            tristate: true,
-            title: Text('Python'),
-            subtitle: Text('A high-level programming language'),
-            secondary: Icon(Icons.code),
-            value: languages.elementAt(0),
-            onChanged: (bool? value) {
-              setState(() {
-                languages[0] = value;
-              });
-            },
-          ),
-          CheckboxListTile(
-            tristate: true,
-            title: Text('JavaScript'),
-            subtitle: Text('The language of the web'),
-            secondary: Icon(Icons.web),
-            value: languages.elementAt(1),
-            onChanged: (value) {
-              setState(() {
-                languages[1] = value!;
-              });
-            },
-          ),
-          CheckboxListTile(
-            tristate: true,
-            title: Text('Dart'),
-            subtitle: Text('Optimized for building UIs'),
-            secondary: Icon(Icons.phone_android),
-            value: languages.elementAt(2),
-            onChanged: (value) {
-              setState(() {
-                languages[2] = value!;
-              });
-            },
-          ),
-          CheckboxListTile(
-            tristate: true,
-            title: Text('C++'),
-            subtitle: Text('A general-purpose programming language'),
-            secondary: Icon(Icons.computer),
-            value: languages.elementAt(3),
-            onChanged: (value) {
-              setState(() {
-                languages[3] = value!;
-              });
-            },
-          ),
-          Text(
-            'Your languages - preference maps are : ${languages.asMap().entries.where((entry) => true).map((entry) {
-              switch (entry.key) {
-                case 0:
-                  return 'Python (${entry.value == true
-                      ? "Preferred"
-                      : entry.value == false
-                      ? "Not Preferred"
-                      : "Neutral"})';
-                case 1:
-                  return 'JavaScript (${entry.value == true
-                      ? "Preferred"
-                      : entry.value == false
-                      ? "Not Preferred"
-                      : "Neutral"})';
-                case 2:
-                  return 'Dart (${entry.value == true
-                      ? "Preferred"
-                      : entry.value == false
-                      ? "Not Preferred"
-                      : "Neutral"})';
-                case 3:
-                  return 'C++ (${entry.value == true
-                      ? "Preferred"
-                      : entry.value == false
-                      ? "Not Preferred"
-                      : "Neutral"})';
-                default:
-                  return '';
-              }
-            }).join(', ')}',
-            style: TextStyle(fontSize: 16),
-          ),
-        ],
+            SizedBox(height: 10),
+
+            Padding(
+              padding: const EdgeInsets.all(40.0),
+              child: Center(
+                widthFactor: double.infinity,
+                child: Wrap(
+                  spacing: 32,
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      'Select Your Favorites from following - (Switch components) :',
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Switch(
+                          value: favorites.elementAt(0),
+                          onChanged: (bool value) {
+                            setState(() {
+                              favorites[0] = value;
+                            });
+                          },
+                        ),
+                        Text('Football'),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Switch(
+                          value: favorites.elementAt(1),
+                          onChanged: (bool value) {
+                            setState(() {
+                              favorites[1] = value;
+                            });
+                          },
+                        ),
+                        Text('Cricket'),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Switch(
+                          value: favorites.elementAt(2),
+                          onChanged: (bool value) {
+                            setState(() {
+                              favorites[2] = value;
+                            });
+                          },
+                        ),
+                        Text('Hockey'),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Switch(
+                          value: favorites.elementAt(3),
+                          onChanged: (bool value) {
+                            setState(() {
+                              favorites[3] = value;
+                            });
+                          },
+                        ),
+                        Text('Tennis'),
+                      ],
+                    ),
+                    SizedBox(height: 10, width: double.infinity),
+                    Text(
+                      'Your favorites are : ${favorites.asMap().entries.where((entry) => entry.value).map((entry) {
+                        switch (entry.key) {
+                          case 0:
+                            return "Football";
+                          case 1:
+                            return "Cricket";
+                          case 2:
+                            return "Hockey";
+                          case 3:
+                            return "Tennis";
+                          default:
+                            return "";
+                        }
+                      }).join(", ")}',
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.all(32.0),
+              child: Center(
+                widthFactor: double.infinity,
+                child: Wrap(
+                  spacing: 10,
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      'Select Known Languages - (SwitchListTile components) :',
+                    ),
+
+                    SwitchListTile(
+                      title: Text('English'),
+                      value: languages.elementAt(0),
+                      onChanged: (bool value) {
+                        setState(() {
+                          languages[0] = value;
+                        });
+                      },
+                    ),
+                    SwitchListTile(
+                      title: Text('Spanish'),
+                      value: languages.elementAt(1),
+                      onChanged: (bool value) {
+                        setState(() {
+                          languages[1] = value;
+                        });
+                      },
+                    ),
+                    SwitchListTile(
+                      title: Text('French'),
+                      value: languages.elementAt(2),
+                      onChanged: (bool value) {
+                        setState(() {
+                          languages[2] = value;
+                        });
+                      },
+                    ),
+                    SwitchListTile(
+                      title: Text('German'),
+                      value: languages.elementAt(3),
+                      onChanged: (bool value) {
+                        setState(() {
+                          languages[3] = value;
+                        });
+                      },
+                    ),
+                    SizedBox(height: 20, width: double.infinity),
+                    Text(
+                      'You know : ${languages.asMap().entries.where((entry) => entry.value == true).map((entry) {
+                        switch (entry.key) {
+                          case 0:
+                            return "English";
+                          case 1:
+                            return "Spanish";
+                          case 2:
+                            return "French";
+                          case 3:
+                            return "German";
+                          default:
+                            return "";
+                        }
+                      }).join(", ")}',
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
