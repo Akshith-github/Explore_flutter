@@ -17,9 +17,8 @@ class NavBarWidget extends StatelessWidget {
           ],
           onDestinationSelected: (value) {
             print('value = $value');
-              pageIndexNotifier.value = value;
-            }
-          ,
+            pageIndexNotifier.value = value;
+          },
           selectedIndex: pageNumber,
         );
       },
