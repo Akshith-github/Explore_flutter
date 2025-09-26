@@ -12,6 +12,7 @@ class _ProfilePageState extends State<ProfilePage> {
   bool? isChecked = false;
   bool isSwitched = false;
   double value = 1.0;
+  String? dropdownValue;
   double? secondaryTrackValue = 5.0;
   @override
   Widget build(BuildContext context) {
@@ -20,6 +21,33 @@ class _ProfilePageState extends State<ProfilePage> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
+            Text(
+              'Dropdown Button',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            DropdownButton(
+              icon: Icon(Icons.arrow_drop_down),
+              iconSize: 30,
+              hint: Text('Select Item'),
+              value: dropdownValue,
+              isExpanded: true,
+              items: [
+                DropdownMenuItem(value: '1', child: Text('Item 1')),
+                DropdownMenuItem(value: '2', child: Text('Item 2')),
+                DropdownMenuItem(value: '3', child: Text('Item 3')),
+              ],
+              onChanged: (String? newValue) {
+                print(newValue);
+                setState(() {
+                  dropdownValue = newValue;
+                });
+              },
+            ),
+            Divider(),
+            Text(
+              'Text field Input',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
             TextField(
               controller: nameController,
               onEditingComplete: () {
