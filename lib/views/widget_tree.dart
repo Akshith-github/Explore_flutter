@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project1/data/notifiers.dart';
+import 'package:flutter_project1/views/pages/settings_page.dart';
 
 import 'widgets/navbar_widget.dart' show NavBarWidget;
 import 'pages/home_page.dart' show HomePage;
@@ -28,6 +29,17 @@ class WidgetTree extends StatelessWidget {
                 icon: (isDarkModeNotifier.value == true)
                     ? const Icon(Icons.light_mode)
                     : const Icon(Icons.dark_mode),
+              ),
+              IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SettingsPage(),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.settings),
               ),
             ],
           ),
