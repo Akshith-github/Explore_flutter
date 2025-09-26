@@ -72,6 +72,61 @@ class _SettingsPageState extends State<SettingsPage> {
                 },
                 child: Text('Show Snackbar'),
               ),
+              ElevatedButton(
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return AboutDialog(
+                        applicationName: 'My First App',
+                        applicationVersion: '1.0.0',
+                        applicationIcon: Icon(
+                          Icons.flutter_dash,
+                          size: 50,
+                          color: Colors.blue,
+                        ),
+                        applicationLegalese: '© 2024 My Company',
+                        children: [
+                          Text(
+                            'This is a simple Flutter application demonstrating various widgets and functionalities.',
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
+                child: Text('About Dialog'),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return AlertDialog(
+                        title: Text('Alert Dialog Title'),
+                        content: Text(
+                          'This is the content of the alert dialog.',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text('Cancel'),
+                          ),
+                          ElevatedButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text('OK'),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
+                child: Text('Alert Dialog'),
+              ),
               Divider(),
               Text(
                 'Dropdown Button',
