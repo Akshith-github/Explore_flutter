@@ -22,6 +22,13 @@ class _SettingsPageState extends State<SettingsPage> {
         title: const Text('Settings Page'),
         centerTitle: true,
         elevation: 5,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(Icons.arrow_back),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+        ),
       ),
       body: SingleChildScrollView(
         child: Padding(
