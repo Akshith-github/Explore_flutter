@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_project1/views/pages/home_page.dart';
-import 'package:flutter_project1/views/pages/profile_page.dart';
 
 class PushReplacementPage extends StatefulWidget {
   const PushReplacementPage({super.key});

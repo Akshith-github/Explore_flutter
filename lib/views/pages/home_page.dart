@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project1/data/constants.dart';
 import 'package:flutter_project1/views/widgets/hero_widget.dart';
 
 class HomePage extends StatelessWidget {
@@ -35,10 +36,10 @@ class HomePage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('card widget', style: TextStyle(fontSize: 20)),
+                    Text('card widget Header', style: KTextStyle.titleTealText),
                     Text(
                       'This is a card widget preview',
-                      style: TextStyle(fontSize: 20),
+                      style: KTextStyle.descriptionText,
                     ),
                   ],
                 ),

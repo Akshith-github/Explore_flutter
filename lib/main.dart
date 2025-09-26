@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project1/data/notifiers.dart';
 import 'package:flutter_project1/views/pages/welcome_page.dart';
-import 'package:flutter_project1/views/widget_tree.dart';
 
 void main() {
   runApp(const MyApp());

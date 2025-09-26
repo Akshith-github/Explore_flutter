@@ -82,7 +82,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     },
                     child: Text('Show Snackbar'),
                   ),
-                  Container(
+                  SizedBox(
                     height: 40,
                     child: VerticalDivider(
                       thickness: 5,
@@ -299,7 +299,6 @@ class _SettingsPageState extends State<SettingsPage> {
                       iconAlignment: IconAlignment.start,
                     ),
                     ElevatedButton(
-                      child: Text('Modified Elevated Button'),
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.green,
@@ -313,6 +312,7 @@ class _SettingsPageState extends State<SettingsPage> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
+                      child: Text('Modified Elevated Button'),
                     ),
                     OutlinedButton(
                       onPressed: () {},
