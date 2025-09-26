@@ -54,78 +54,98 @@ class _SettingsPageState extends State<SettingsPage> {
           padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
-              ElevatedButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('This is a snackbar'),
-                      duration: Duration(seconds: 2),
-                      action: SnackBarAction(
-                        label: 'Undo',
-                        onPressed: () {
-                          print('Undo action pressed');
-                        },
-                      ),
-                      behavior: SnackBarBehavior.floating,
+              Divider(
+                height: 20,
+                thickness: 2,
+                color: Colors.teal,
+                endIndent: 20,
+                indent: 80,
+              ),
+              Wrap(
+                alignment: WrapAlignment.center,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('This is a snackbar'),
+                          duration: Duration(seconds: 2),
+                          action: SnackBarAction(
+                            label: 'Undo',
+                            onPressed: () {
+                              print('Undo action pressed');
+                            },
+                          ),
+                          behavior: SnackBarBehavior.floating,
+                        ),
+                      );
+                    },
+                    child: Text('Show Snackbar'),
+                  ),
+                  Container(
+                    height: 40,
+                    child: VerticalDivider(
+                      thickness: 5,
+                      color: Colors.teal,
+                      radius: BorderRadiusGeometry.all(Radius.circular(10)),
                     ),
-                  );
-                },
-                child: Text('Show Snackbar'),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AboutDialog(
-                        applicationName: 'My First App',
-                        applicationVersion: '1.0.0',
-                        applicationIcon: Icon(
-                          Icons.flutter_dash,
-                          size: 50,
-                          color: Colors.blue,
-                        ),
-                        applicationLegalese: '© 2024 My Company',
-                        children: [
-                          Text(
-                            'This is a simple Flutter application demonstrating various widgets and functionalities.',
-                          ),
-                        ],
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AboutDialog(
+                            applicationName: 'My First App',
+                            applicationVersion: '1.0.0',
+                            applicationIcon: Icon(
+                              Icons.flutter_dash,
+                              size: 50,
+                              color: Colors.blue,
+                            ),
+                            applicationLegalese: '© 2024 My Company',
+                            children: [
+                              Text(
+                                'This is a simple Flutter application demonstrating various widgets and functionalities.',
+                              ),
+                            ],
+                          );
+                        },
                       );
                     },
-                  );
-                },
-                child: Text('About Dialog'),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: Text('Alert Dialog Title'),
-                        content: Text(
-                          'This is the content of the alert dialog.',
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
-                            child: Text('Cancel'),
-                          ),
-                          ElevatedButton(
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
-                            child: Text('OK'),
-                          ),
-                        ],
+                    child: Text('About Dialog'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            title: Text('Alert Dialog Title'),
+                            content: Text(
+                              'This is the content of the alert dialog.',
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                },
+                                child: Text('Cancel'),
+                              ),
+                              ElevatedButton(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                },
+                                child: Text('OK'),
+                              ),
+                            ],
+                          );
+                        },
                       );
                     },
-                  );
-                },
-                child: Text('Alert Dialog'),
+                    child: Text('Alert Dialog'),
+                  ),
+                ],
               ),
               Divider(),
               Text(
