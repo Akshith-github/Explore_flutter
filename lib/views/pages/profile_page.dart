@@ -11,6 +11,8 @@ class _ProfilePageState extends State<ProfilePage> {
   TextEditingController nameController = TextEditingController();
   bool? isChecked = false;
   bool isSwitched = false;
+  double value = 1.0;
+  double? secondaryTrackValue = 5.0;
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -99,6 +101,27 @@ class _ProfilePageState extends State<ProfilePage> {
                   isSwitched = newValue;
                 });
               },
+            ),
+            Divider(),
+            Row(
+              children: [
+                Text('Slider: '),
+                Expanded(
+                  child: Slider(
+                    value: value,
+                    secondaryTrackValue: secondaryTrackValue,
+                    min: 1.0,
+                    max: 10.0,
+                    divisions: 9,
+                    label: (value * 10).toString(),
+                    onChanged: (double newValue) {
+                      setState(() {
+                        value = newValue;
+                      });
+                    },
+                  ),
+                ),
+              ],
             ),
           ],
         ),
