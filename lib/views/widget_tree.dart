@@ -35,7 +35,9 @@ class WidgetTree extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const SettingsPage(),
+                      builder: (context) {
+                        return SettingsPage();
+                      },
                     ),
                   );
                 },
