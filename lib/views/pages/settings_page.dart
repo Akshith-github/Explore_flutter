@@ -4,7 +4,8 @@ import 'package:flutter_project1/views/pages/profile_page.dart';
 import 'package:flutter_project1/views/pages/push_replacement_page.dart';
 
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key});
+  const SettingsPage({super.key, required this.title});
+  final String title;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -22,7 +23,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: const Text('Settings Page'),
+        title: Text(widget.title),
         centerTitle: true,
         elevation: 5,
         leading: IconButton(
