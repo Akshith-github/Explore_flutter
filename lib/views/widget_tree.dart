@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project1/data/notifiers.dart';
 
-import '../widgets/navbar_widget.dart' show NavBarWidget;
+import 'widgets/navbar_widget.dart' show NavBarWidget;
 import 'pages/home_page.dart' show HomePage;
 import 'pages/profile_page.dart' show ProfilePage;
 
@@ -18,7 +19,12 @@ class WidgetTree extends StatelessWidget {
         elevation: 5,
       ),
       bottomNavigationBar: NavBarWidget(),
-      body: pages.elementAt(1),
+      body: ValueListenableBuilder(
+        valueListenable: pageIndexNotifier,
+        builder: (context, pageNumberValue, child) {
+          return pages.elementAt(pageNumberValue);
+        },
+      ),
     );
   }
 }

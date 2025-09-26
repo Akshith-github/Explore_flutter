@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project1/data/notifiers.dart';
 
-class NavBarWidget extends StatefulWidget {
+class NavBarWidget extends StatelessWidget {
   const NavBarWidget({super.key});
 
   @override
-  State<NavBarWidget> createState() => _NavBarWidgetState();
-}
-
-class _NavBarWidgetState extends State<NavBarWidget> {
-  int currIndex = 0;
-
-  @override
   Widget build(BuildContext context) {
-    return NavigationBar(
+    return ValueListenableBuilder(
+      valueListenable: pageIndexNotifier,
+      builder: (context, pageNumber, child) {
+        return NavigationBar(
           destinations: [
             // more than 1 destination
             NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
@@ -20,11 +17,12 @@ class _NavBarWidgetState extends State<NavBarWidget> {
           ],
           onDestinationSelected: (value) {
             print('value = $value');
-            setState(() {
-              currIndex = value;
-            });
-          },
-          selectedIndex: currIndex,
+              pageIndexNotifier.value = value;
+            }
+          ,
+          selectedIndex: pageNumber,
         );
+      },
+    );
   }
 }

@@ -1,0 +1,6 @@
+// valueListenerBuilder
+
+import 'package:flutter/material.dart';
+
+ValueNotifier<int> pageIndexNotifier = ValueNotifier(0);
+ValueNotifier<bool> themeNotifier = ValueNotifier(false);
