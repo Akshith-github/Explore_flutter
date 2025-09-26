@@ -12,19 +12,34 @@ class WidgetTree extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('My First App'),
-        centerTitle: true,
-        elevation: 5,
-      ),
-      bottomNavigationBar: NavBarWidget(),
-      body: ValueListenableBuilder(
-        valueListenable: pageIndexNotifier,
-        builder: (context, pageNumberValue, child) {
-          return pages.elementAt(pageNumberValue);
-        },
-      ),
+    return ValueListenableBuilder(
+      valueListenable: isDarkModeNotifier,
+      builder: (context, value, child) {
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('My First App'),
+            centerTitle: true,
+            elevation: 5,
+            actions: [
+              IconButton(
+                onPressed: () {
+                  isDarkModeNotifier.value = !isDarkModeNotifier.value;
+                },
+                icon: (isDarkModeNotifier.value == true)
+                    ? const Icon(Icons.light_mode)
+                    : const Icon(Icons.dark_mode),
+              ),
+            ],
+          ),
+          bottomNavigationBar: NavBarWidget(),
+          body: ValueListenableBuilder(
+            valueListenable: pageIndexNotifier,
+            builder: (context, pageNumberValue, child) {
+              return pages.elementAt(pageNumberValue);
+            },
+          ),
+        );
+      },
     );
   }
 }
