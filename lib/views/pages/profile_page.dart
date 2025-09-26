@@ -13,6 +13,7 @@ class _ProfilePageState extends State<ProfilePage> {
   bool isSwitched = false;
   double value = 1.0;
   double? secondaryTrackValue = 5.0;
+  double currentImageWidth = 200;
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -123,8 +124,28 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
               ],
             ),
-            Image.asset('assets/images/bg_img1.jpg'),
-            Image.asset('assets/images/bg_img1.jpg'),
+            Divider(),
+            Text(
+              'Tap the image to increase its width by 20 pixels. Double tap to reset.',
+            ),
+            GestureDetector(
+              child: Image.asset(
+                'assets/images/bg_img1.jpg',
+                width: currentImageWidth,
+              ),
+              onTap: () {
+                print('Image tapped');
+                setState(() {
+                  currentImageWidth += 20;
+                });
+              },
+              onDoubleTap: () {
+                print('Image double tapped');
+                setState(() {
+                  currentImageWidth = 200;
+                });
+              },
+            ),
           ],
         ),
       ),
