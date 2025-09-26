@@ -49,28 +49,6 @@ class _ProfilePageState extends State<ProfilePage> {
                 });
               },
             ),
-            CheckboxListTile.adaptive(
-              tristate: true,
-              title: Text('Checkbox List Tile leading'),
-              value: isChecked,
-              onChanged: (bool? newValue) {
-                setState(() {
-                  isChecked = newValue;
-                });
-              },
-              controlAffinity: ListTileControlAffinity.leading,
-            ),
-            CheckboxListTile.adaptive(
-              tristate: true,
-              title: Text('Checkbox List Tile platform'),
-              value: isChecked,
-              onChanged: (bool? newValue) {
-                setState(() {
-                  isChecked = newValue;
-                });
-              },
-              controlAffinity: ListTileControlAffinity.platform,
-            ),
             Divider(),
             Checkbox.adaptive(
               tristate: true,
@@ -135,7 +113,7 @@ class _ProfilePageState extends State<ProfilePage> {
               splashColor: Colors.blue,
               child: Container(
                 width: double.infinity,
-                height: 200,
+                height: 20,
                 color: Colors.white12,
               ),
               onTap: () {
@@ -144,6 +122,57 @@ class _ProfilePageState extends State<ProfilePage> {
               onDoubleTap: () {
                 print('Image double tapped');
               },
+            ),
+            Divider(),
+            Text(
+              'Buttons Demo',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(32.0),
+              child: Wrap(
+                spacing: 10,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {},
+                    child: Text('Elevated Button'),
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: () {},
+                    label: Text('Add'),
+                    icon: Icon(Icons.add),
+                    iconAlignment: IconAlignment.start,
+                  ),
+                  ElevatedButton(
+                    child: Text('Modified Elevated Button'),
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green,
+                      foregroundColor: Colors.white,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 10,
+                      ),
+                      textStyle: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  OutlinedButton(
+                    onPressed: () {},
+                    child: Text('Outlined Button'),
+                  ),
+                  TextButton(onPressed: () {}, child: Text('Text Button')),
+                  FilledButton(onPressed: () {}, child: Text('Filled Button')),
+                  IconButton(
+                    onPressed: () {},
+                    icon: Icon(Icons.thumb_up, semanticLabel: 'Like'),
+                  ),
+                  CloseButton(),
+                  BackButton(),
+                ],
+              ),
             ),
           ],
         ),
