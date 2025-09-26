@@ -122,6 +122,8 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ],
           ),
+          Image.asset('assets/images/bg_img1.jpg'),
+          Image.asset('assets/images/bg_img1.jpg'),
         ],
       ),
     );
