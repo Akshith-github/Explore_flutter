@@ -25,6 +25,26 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ),
+          SizedBox(height: 20),
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.symmetric(vertical: 10),
+            child: Card(
+              child: Padding(
+                padding: EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('card widget', style: TextStyle(fontSize: 20)),
+                    Text(
+                      'This is a card widget preview',
+                      style: TextStyle(fontSize: 20),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
