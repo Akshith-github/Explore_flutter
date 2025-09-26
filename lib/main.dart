@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project1/views/widget_tree.dart';
+
+
 
 void main() {
   runApp(const MyApp());
@@ -12,7 +15,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  int currIndex = 0;
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -23,28 +25,7 @@ class _MyAppState extends State<MyApp> {
         ),
       ),
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('My First App'),
-          centerTitle: true,
-          elevation: 5,
-        ),
-        bottomNavigationBar: NavigationBar(
-          destinations: [
-            // more than 1 destination
-            NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
-          ],
-          onDestinationSelected: (value) {
-            print('value = $value');
-            setState(() {
-              currIndex = value;
-            });
-          },
-          selectedIndex: currIndex,
-        ),
-        body: Center(child: Text(currIndex == 0 ? 'Home' : 'Profile')),
-      ),
+      home: WidgetTree(),
     );
   }
 }
