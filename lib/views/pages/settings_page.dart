@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project1/views/pages/home_page.dart';
+import 'package:flutter_project1/views/pages/profile_page.dart';
+import 'package:flutter_project1/views/pages/push_replacement_page.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -29,6 +32,21 @@ class _SettingsPageState extends State<SettingsPage> {
           icon: Icon(Icons.arrow_back),
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
         ),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) {
+                    return PushReplacementPage();
+                  },
+                ),
+              );
+            },
+            icon: Icon(Icons.palette),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Padding(
