@@ -126,6 +126,10 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
             Divider(),
             Text(
+              'Gesture Detector Example',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            Text(
               'Tap the image to increase its width by 20 pixels. Double tap to reset.',
             ),
             GestureDetector(
@@ -136,7 +140,9 @@ class _ProfilePageState extends State<ProfilePage> {
               onTap: () {
                 print('Image tapped');
                 setState(() {
-                  currentImageWidth += 20;
+                  (currentImageWidth < 2000)
+                      ? currentImageWidth += 20
+                      : currentImageWidth += 0;
                 });
               },
               onDoubleTap: () {
