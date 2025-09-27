@@ -13,6 +13,8 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   TextEditingController? controllerEmail;
   TextEditingController? controllerPassword;
+  String validEmail = 'admin';
+  String validPassword = 'admin';
 
   @override
   void initState() {
@@ -88,24 +90,44 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
             SizedBox(height: 10),
-            FilledButton(
-              onPressed: () {
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) {
-                      return WidgetTree();
-                    },
-                  ),
-                );
-              },
-              style: FilledButton.styleFrom(
+            ElevatedButton(
+              onPressed: validateLogin,
+              style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 40),
               ),
               child: Text('Login'),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  void validateLogin() {
+    String email = controllerEmail!.text;
+    String password = controllerPassword!.text;
+
+    if (email == validEmail && password == validPassword) {
+      navigateToHomePage();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Invalid Credentials'),
+          duration: Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: const Color.fromARGB(255, 235, 93, 83),
+        ),
+      );
+    }
+  }
+
+  void navigateToHomePage() {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) {
+          return WidgetTree();
+        },
       ),
     );
   }
