@@ -4,7 +4,8 @@ import 'package:flutter_project1/views/widget_tree.dart';
 import 'package:flutter_project1/views/widgets/hero_widget.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, required this.title});
+  final String title;
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -18,8 +19,8 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   void initState() {
-    controllerEmail = TextEditingController();
-    controllerPassword = TextEditingController();
+    controllerEmail = TextEditingController(text: validEmail);
+    controllerPassword = TextEditingController(text: validPassword);
     print('initState in Login Page');
     super.initState();
   }
@@ -36,7 +37,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Login Page'),
+        title: Text('${widget.title} Page'),
         centerTitle: true,
         elevation: 5,
         automaticallyImplyLeading: true,
@@ -54,50 +55,55 @@ class _LoginPageState extends State<LoginPage> {
           icon: const Icon(Icons.arrow_back),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: Column(
-          children: [
-            HeroWidget(title: 'Login'),
-            SizedBox(height: 20),
-            TextField(
-              controller: controllerEmail!,
-              onEditingComplete: () {
-                setState(() {});
-              },
-              decoration: InputDecoration(
-                hintText: 'Email',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(15),
+      body: Center(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: Column(
+              children: [
+                HeroWidget(title: widget.title),
+                SizedBox(height: 20),
+                TextField(
+                  controller: controllerEmail!,
+                  onEditingComplete: () {
+                    setState(() {});
+                  },
+                  decoration: InputDecoration(
+                    hintText: 'Email',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    labelText: 'Email ID',
+                    floatingLabelStyle: TextStyle(color: Colors.blue),
+                  ),
                 ),
-                labelText: 'Email ID',
-                floatingLabelStyle: TextStyle(color: Colors.blue),
-              ),
-            ),
-            SizedBox(height: 10),
-            TextField(
-              controller: controllerPassword!,
-              onEditingComplete: () {
-                setState(() {});
-              },
-              decoration: InputDecoration(
-                hintText: 'Password',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(15),
+                SizedBox(height: 10),
+                TextField(
+                  controller: controllerPassword!,
+                  onEditingComplete: () {
+                    setState(() {});
+                  },
+                  decoration: InputDecoration(
+                    hintText: 'Password',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    labelText: 'Password',
+                    floatingLabelStyle: TextStyle(color: Colors.blue),
+                  ),
                 ),
-                labelText: 'Password',
-                floatingLabelStyle: TextStyle(color: Colors.blue),
-              ),
+                SizedBox(height: 10),
+                ElevatedButton(
+                  onPressed: validateLogin,
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size(double.infinity, 40),
+                  ),
+                  child: Text(widget.title),
+                ),
+                SizedBox(height: 50),
+              ],
             ),
-            SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: validateLogin,
-              style: ElevatedButton.styleFrom(
-                minimumSize: Size(double.infinity, 40),
-              ),
-              child: Text('Login'),
-            ),
-          ],
+          ),
         ),
       ),
     );
