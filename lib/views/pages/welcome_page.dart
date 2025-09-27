@@ -9,41 +9,38 @@ class WelcomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          Stack(
-            children: [
-              // HeroWidget(),
-              Lottie.asset('assets/lotties/Home 3d illustration.json'),
-              Center(
-                child: Text(
-                  '  Welcome Page  ',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    backgroundColor: const Color.fromARGB(179, 23, 14, 14),
-                  ),
-                ),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.max,
+
+          children: [
+            Lottie.asset('assets/lotties/Home 3d illustration.json'),
+            SizedBox(height: 20),
+            Text(
+              'Flutter App',
+              style: TextStyle(
+                fontSize: 70,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 90,
               ),
-            ],
-          ),
-          SizedBox(height: 20),
-          FilledButton(
-            onPressed: () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                  builder: (context) {
-                    return WidgetTree();
-                  },
-                ),
-              );
-            },
-            child: Text('Go to Home Page'),
-          ),
-        ],
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return WidgetTree();
+                    },
+                  ),
+                );
+              },
+              child: Text('Go to Home Page'),
+            ),
+          ],
+        ),
       ),
     );
   }
