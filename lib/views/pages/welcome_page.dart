@@ -18,15 +18,21 @@ class WelcomePage extends StatelessWidget {
           children: [
             Lottie.asset('assets/lotties/Home 3d illustration.json'),
             SizedBox(height: 20),
-            Text(
-              'Flutter App',
-              style: TextStyle(
-                fontSize: 70,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 90,
+            FittedBox(
+              child: Text(
+                'Flutter App',
+                style: TextStyle(
+                  fontSize: 50,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 50,
+                ),
               ),
             ),
+            SizedBox(height: 20),
             FilledButton(
+              style: FilledButton.styleFrom(
+                minimumSize: Size(double.infinity, 40),
+              ),
               onPressed: () {
                 Navigator.pushReplacement(
                   context,
@@ -37,7 +43,23 @@ class WelcomePage extends StatelessWidget {
                   ),
                 );
               },
-              child: Text('Go to Home Page'),
+              child: Text('Get Started'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return WidgetTree();
+                    },
+                  ),
+                );
+              },
+              style: FilledButton.styleFrom(
+                minimumSize: Size(double.infinity, 40),
+              ),
+              child: Text('Login'),
             ),
           ],
         ),
