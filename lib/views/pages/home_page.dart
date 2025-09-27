@@ -11,7 +11,7 @@ class HomePage extends StatelessWidget {
       padding: const EdgeInsets.all(24.0),
       child: Column(
         children: [
-          HeroWidget(),
+          HeroWidget(title: 'Home'),
           SizedBox(height: 20),
           Container(
             // color: Colors.red,

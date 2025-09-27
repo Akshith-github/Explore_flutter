@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_project1/views/pages/welcome_page.dart';
+import 'package:flutter_project1/views/widget_tree.dart';
+import 'package:flutter_project1/views/widgets/hero_widget.dart';
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  TextEditingController? controllerEmail;
+  TextEditingController? controllerPassword;
+
+  @override
+  void initState() {
+    controllerEmail = TextEditingController();
+    controllerPassword = TextEditingController();
+    print('initState in Login Page');
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    print('dispose in Login Page');
+    controllerEmail!.dispose();
+    controllerPassword!.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Login Page'),
+        centerTitle: true,
+        elevation: 5,
+        automaticallyImplyLeading: true,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (context) {
+                  return WelcomePage();
+                },
+              ),
+            );
+          },
+          icon: const Icon(Icons.arrow_back),
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(10.0),
+        child: Column(
+          children: [
+            HeroWidget(title: 'Login'),
+            SizedBox(height: 20),
+            TextField(
+              controller: controllerEmail!,
+              onEditingComplete: () {
+                setState(() {});
+              },
+              decoration: InputDecoration(
+                hintText: 'Email',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                labelText: 'Email ID',
+                floatingLabelStyle: TextStyle(color: Colors.blue),
+              ),
+            ),
+            SizedBox(height: 10),
+            TextField(
+              controller: controllerPassword!,
+              onEditingComplete: () {
+                setState(() {});
+              },
+              decoration: InputDecoration(
+                hintText: 'Password',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                labelText: 'Password',
+                floatingLabelStyle: TextStyle(color: Colors.blue),
+              ),
+            ),
+            SizedBox(height: 10),
+            FilledButton(
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return WidgetTree();
+                    },
+                  ),
+                );
+              },
+              style: FilledButton.styleFrom(
+                minimumSize: Size(double.infinity, 40),
+              ),
+              child: Text('Login'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
