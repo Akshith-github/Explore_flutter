@@ -22,12 +22,12 @@ class OnboardingPage extends StatelessWidget {
             child: Column(
               children: [
                 Lottie.asset(
-                  'assets/lotties/WelcomeAnimation - 1699325091268.json',
+                  'assets/lotties/OnboradingProfile.json',
                   height: 200,
                   width: double.infinity,
                   fit: BoxFit.cover,
                 ),
-                SizedBox(height: 50),
+                SizedBox(height: 150),
                 Text(
                   'Create Profile and Join Us! Be a part of our amazing community.',
                   style: KTextStyle.descriptionText,

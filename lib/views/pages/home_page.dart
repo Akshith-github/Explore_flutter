@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project1/data/constants.dart';
+import 'package:flutter_project1/views/widgets/container_widget.dart';
 import 'package:flutter_project1/views/widgets/hero_widget.dart';
 
 class HomePage extends StatelessWidget {
@@ -8,7 +9,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(24.0),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       child: Column(
         children: [
           HeroWidget(title: 'Home'),
@@ -27,25 +28,12 @@ class HomePage extends StatelessWidget {
             ),
           ),
           SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.symmetric(vertical: 10),
-            child: Card(
-              child: Padding(
-                padding: EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('card widget Header', style: KTextStyle.titleTealText),
-                    Text(
-                      'This is a card widget preview',
-                      style: KTextStyle.descriptionText,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          ContainerWidget(),
+          ContainerWidget(),
+          ContainerWidget(),
+          ContainerWidget(),
+          ContainerWidget(),
+          ContainerWidget(),
         ],
       ),
     );

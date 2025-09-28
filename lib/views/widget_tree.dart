@@ -59,10 +59,8 @@ class WidgetTree extends StatelessWidget {
           body: ValueListenableBuilder(
             valueListenable: pageIndexNotifier,
             builder: (context, pageNumberValue, child) {
-              return Center(
-                child: SingleChildScrollView(
-                  child: pages.elementAt(pageNumberValue),
-                ),
+              return SingleChildScrollView(
+                child: pages.elementAt(pageNumberValue),
               );
             },
           ),
