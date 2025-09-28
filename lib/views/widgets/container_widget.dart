@@ -26,10 +26,10 @@ class ContainerWidget extends StatelessWidget {
           : null,
       child: Container(
         width: double.infinity,
-        padding: EdgeInsets.symmetric(vertical: 10),
+        padding: EdgeInsets.symmetric(vertical: 2.0),
         child: Card(
           child: Padding(
-            padding: EdgeInsets.all(16.0),
+            padding: EdgeInsets.all(20.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

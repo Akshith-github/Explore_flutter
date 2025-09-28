@@ -7,22 +7,21 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // color: Colors.red,
-      child: Center(
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          // mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              'Profile Page',
-              style: TextStyle(
-                fontSize: 30,
-                // color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
+            CircleAvatar(
+              radius: 60,
+              backgroundImage: AssetImage('assets/images/bg_img1.jpg'),
             ),
             SizedBox(height: 20),
             OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                minimumSize: Size(double.infinity, 40),
+              ),
               onPressed: () {
                 pageIndexNotifier.value = 0;
                 Navigator.pushReplacement(
