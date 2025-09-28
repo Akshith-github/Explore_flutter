@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project1/views/pages/expanded__flexible_page.dart';
 import 'package:flutter_project1/views/pages/push_replacement_page.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -142,6 +143,19 @@ class _SettingsPageState extends State<SettingsPage> {
                       );
                     },
                     child: Text('Alert Dialog'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) {
+                            return ExpandedFlexiblePage();
+                          },
+                        ),
+                      );
+                    },
+                    child: Text('Show Expanded & Flexible'),
                   ),
                 ],
               ),
