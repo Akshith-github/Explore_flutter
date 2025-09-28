@@ -34,6 +34,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    double widthScreen = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(centerTitle: true, elevation: 5),
       body: Center(
@@ -43,7 +44,7 @@ class _LoginPageState extends State<LoginPage> {
             child: LayoutBuilder(
               builder: (BuildContext context, BoxConstraints constraints) {
                 return FractionallySizedBox(
-                  widthFactor: constraints.maxWidth < 500 ? 0.9 : 0.4,
+                  widthFactor: widthScreen < 500 ? 0.9 : 0.4,
                   child: Column(
                     children: [
                       Lottie.asset(
@@ -86,9 +87,7 @@ class _LoginPageState extends State<LoginPage> {
                         style: ElevatedButton.styleFrom(
                           minimumSize: Size(double.infinity, 40),
                         ),
-                        child: Text(
-                          widget.title + ' width: ${constraints.maxWidth}',
-                        ),
+                        child: Text(widget.title + ' width: ${widthScreen.toStringAsFixed(2)}'),
                       ),
                       SizedBox(height: 50),
                     ],
