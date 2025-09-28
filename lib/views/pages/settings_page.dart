@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_project1/views/pages/home_page.dart';
-import 'package:flutter_project1/views/pages/profile_page.dart';
 import 'package:flutter_project1/views/pages/push_replacement_page.dart';
 
 class SettingsPage extends StatefulWidget {

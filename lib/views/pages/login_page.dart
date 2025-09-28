@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_project1/views/pages/welcome_page.dart';
 import 'package:flutter_project1/views/widget_tree.dart';
-import 'package:flutter_project1/views/widgets/hero_widget.dart';
+import 'package:lottie/lottie.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key, required this.title});
@@ -47,8 +46,13 @@ class _LoginPageState extends State<LoginPage> {
             padding: const EdgeInsets.all(10.0),
             child: Column(
               children: [
-                HeroWidget(title: widget.title),
-                SizedBox(height: 20),
+                Lottie.asset(
+                  'assets/lotties/WelcomeAnimation - 1699325091268.json',
+                  height: 200,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+                SizedBox(height: 50),
                 TextField(
                   controller: controllerEmail!,
                   onEditingComplete: () {
