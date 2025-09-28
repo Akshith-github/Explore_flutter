@@ -12,12 +12,16 @@ class HeroWidget extends StatelessWidget {
       children: [
         Hero(
           tag: 'hero-widget',
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(50),
-            child: Image.asset(
-              'assets/images/bg_img1.jpg',
-              color: Colors.teal,
-              colorBlendMode: BlendMode.hue,
+          child: AspectRatio(
+            aspectRatio: 1920 / 1080,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(50),
+              child: Image.asset(
+                'assets/images/bg_img1.jpg',
+                color: Colors.teal,
+                colorBlendMode: BlendMode.hue,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ),
