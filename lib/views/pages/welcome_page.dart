@@ -22,7 +22,6 @@ class WelcomePage extends StatelessWidget {
                 Lottie.asset(
                   'assets/lotties/Home 3d illustration.json',
                   height: 400,
-                  width: double.infinity,
                 ),
                 SizedBox(height: 20),
                 FittedBox(

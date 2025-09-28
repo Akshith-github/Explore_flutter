@@ -35,63 +35,60 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('${widget.title} Page'),
-        centerTitle: true,
-        elevation: 5,
-      ),
+      appBar: AppBar(centerTitle: true, elevation: 5),
       body: Center(
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(10.0),
-            child: Column(
-              children: [
-                Lottie.asset(
-                  'assets/lotties/WelcomeAnimation - 1699325091268.json',
-                  height: 200,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                ),
-                SizedBox(height: 50),
-                TextField(
-                  controller: controllerEmail!,
-                  onEditingComplete: () {
-                    setState(() {});
-                  },
-                  decoration: InputDecoration(
-                    hintText: 'Email',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
+            child: FractionallySizedBox(
+              widthFactor: 0.5,
+              child: Column(
+                children: [
+                  Lottie.asset(
+                    'assets/lotties/WelcomeAnimation - 1699325091268.json',
+                    height: 400,
+                  ),
+                  SizedBox(height: 50),
+                  TextField(
+                    controller: controllerEmail!,
+                    onEditingComplete: () {
+                      setState(() {});
+                    },
+                    decoration: InputDecoration(
+                      hintText: 'Email',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      labelText: 'Email ID',
+                      floatingLabelStyle: TextStyle(color: Colors.blue),
                     ),
-                    labelText: 'Email ID',
-                    floatingLabelStyle: TextStyle(color: Colors.blue),
                   ),
-                ),
-                SizedBox(height: 10),
-                TextField(
-                  controller: controllerPassword!,
-                  onEditingComplete: () {
-                    setState(() {});
-                  },
-                  decoration: InputDecoration(
-                    hintText: 'Password',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
+                  SizedBox(height: 10),
+                  TextField(
+                    controller: controllerPassword!,
+                    onEditingComplete: () {
+                      setState(() {});
+                    },
+                    decoration: InputDecoration(
+                      hintText: 'Password',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      labelText: 'Password',
+                      floatingLabelStyle: TextStyle(color: Colors.blue),
                     ),
-                    labelText: 'Password',
-                    floatingLabelStyle: TextStyle(color: Colors.blue),
                   ),
-                ),
-                SizedBox(height: 10),
-                ElevatedButton(
-                  onPressed: validateLogin,
-                  style: ElevatedButton.styleFrom(
-                    minimumSize: Size(double.infinity, 40),
+                  SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: validateLogin,
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: Size(double.infinity, 40),
+                    ),
+                    child: Text(widget.title),
                   ),
-                  child: Text(widget.title),
-                ),
-                SizedBox(height: 50),
-              ],
+                  SizedBox(height: 50),
+                ],
+              ),
             ),
           ),
         ),

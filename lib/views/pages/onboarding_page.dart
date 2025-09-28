@@ -23,9 +23,7 @@ class OnboardingPage extends StatelessWidget {
               children: [
                 Lottie.asset(
                   'assets/lotties/OnboradingProfile.json',
-                  height: 200,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
+                  height: 400,
                 ),
                 SizedBox(height: 150),
                 Text(
