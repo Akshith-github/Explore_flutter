@@ -41,7 +41,7 @@ class WelcomePage extends StatelessWidget {
                     minimumSize: Size(double.infinity, 40),
                   ),
                   onPressed: () {
-                    Navigator.pushReplacement(
+                    Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) {
@@ -54,7 +54,7 @@ class WelcomePage extends StatelessWidget {
                 ),
                 TextButton(
                   onPressed: () {
-                    Navigator.pushReplacement(
+                    Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) {

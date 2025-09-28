@@ -40,20 +40,6 @@ class _LoginPageState extends State<LoginPage> {
         title: Text('${widget.title} Page'),
         centerTitle: true,
         elevation: 5,
-        automaticallyImplyLeading: true,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) {
-                  return WelcomePage();
-                },
-              ),
-            );
-          },
-          icon: const Icon(Icons.arrow_back),
-        ),
       ),
       body: Center(
         child: SingleChildScrollView(
@@ -128,13 +114,14 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void navigateToHomePage() {
-    Navigator.pushReplacement(
+    Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
         builder: (context) {
           return WidgetTree();
         },
       ),
+      (route) => false,
     );
   }
 }

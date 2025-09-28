@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project1/data/constants.dart';
 import 'package:flutter_project1/data/notifiers.dart';
 import 'package:flutter_project1/views/pages/settings_page.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'widgets/navbar_widget.dart' show NavBarWidget;
 import 'pages/home_page.dart' show HomePage;
@@ -23,7 +25,13 @@ class WidgetTree extends StatelessWidget {
             elevation: 5,
             actions: [
               IconButton(
-                onPressed: () {
+                onPressed: () async {
+                  final SharedPreferences prefs =
+                      await SharedPreferences.getInstance();
+                  await prefs.setBool(
+                    KConstants.themeModeKey,
+                    !isDarkModeNotifier.value,
+                  );
                   isDarkModeNotifier.value = !isDarkModeNotifier.value;
                 },
                 icon: (isDarkModeNotifier.value == true)
