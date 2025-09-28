@@ -6,28 +6,37 @@ class ContainerWidget extends StatelessWidget {
     super.key,
     this.title = 'Container Widget',
     this.description = 'This is a card widget preview',
+    this.nextPageWidget,
   });
 
   final String title;
   final String description;
+  final Widget? nextPageWidget;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: 10),
-      child: Card(
-        child: Padding(
-          padding: EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('card widget Header', style: KTextStyle.titleTealText),
-              Text(
-                'This is a card widget preview',
-                style: KTextStyle.descriptionText,
-              ),
-            ],
+    return GestureDetector(
+      onTap: nextPageWidget != null
+          ? () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => nextPageWidget!),
+              );
+            }
+          : null,
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(vertical: 10),
+        child: Card(
+          child: Padding(
+            padding: EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: KTextStyle.titleTealText),
+                Text(description, style: KTextStyle.descriptionText),
+              ],
+            ),
           ),
         ),
       ),
