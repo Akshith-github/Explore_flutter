@@ -59,13 +59,20 @@ class _CoursePageState extends State<CoursePage> {
             BoredActivity boredActivity = snapshot.data;
             widget = Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-              child: Column(
-                children: [
-                  HeroWidget(title: boredActivity.activity),
-                  Text(boredActivity.activity),
-                  SizedBox(height: 20),
-                  SizedBox(height: 20),
-                ],
+              child: AnimatedCrossFade(
+                firstChild: Column(
+                  children: [
+                    HeroWidget(title: boredActivity.activity),
+                    Text(boredActivity.activity),
+                    SizedBox(height: 20),
+                    SizedBox(height: 20),
+                  ],
+                ),
+                secondChild: Center(
+                  child: Image.asset('assets/images/bg_img1.jpg'),
+                ),
+                crossFadeState: CrossFadeState.showSecond,
+                duration: Duration(milliseconds: 3000),
               ),
             );
           } else {

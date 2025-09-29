@@ -30,7 +30,7 @@ class HomePage extends StatelessWidget {
             (index) => ContainerWidget(
               title: titles[index],
               description: "This is the ${titles[index]} card body here",
-              nextPageWidget: ActivityPage(),
+              nextPageWidget: CoursePage(),
             ),
           ),
         ],
